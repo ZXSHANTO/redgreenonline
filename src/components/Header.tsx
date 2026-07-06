@@ -22,6 +22,7 @@ export default function Header() {
   const [isSticky, setIsSticky] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [isMobileMediaOpen, setIsMobileMediaOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -121,17 +122,59 @@ export default function Header() {
         {/* Desktop Navigation Links */}
         <nav className="nav-desktop" id="nav-desktop" aria-label="Main Desktop Navigation">
           <ul className="nav-list">
-            {menuItems.map(item => (
-              <li key={item.id} className="nav-item">
-                <a 
-                  href={`#${item.id}`} 
-                  className={`nav-link ${activeSection === item.id ? 'active-link' : ''}`}
-                  onClick={(e) => handleLinkClick(e, item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {menuItems.map(item => {
+              const elements = [
+                <li key={item.id} className="nav-item">
+                  <a 
+                    href={`#${item.id}`} 
+                    className={`nav-link ${activeSection === item.id ? 'active-link' : ''}`}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ];
+
+              if (item.id === 'packages') {
+                elements.push(
+                  <li key="media-server-desktop" className="nav-item dropdown-item-container">
+                    <span className="nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+                      Media Server <i className="fa-solid fa-chevron-down" style={{ fontSize: '0.75rem' }}></i>
+                    </span>
+                    <div className="dropdown-menu-wrapper">
+                      <a href="http://172.19.178.179" target="_blank" rel="noopener noreferrer" className="dropdown-link-item">
+                        <div className="dropdown-icon">
+                          <i className="fa-solid fa-folder-open"></i>
+                        </div>
+                        <div className="dropdown-content-text">
+                          <span className="dropdown-link-title">BDIX FTP Server</span>
+                          <span className="dropdown-link-desc">100Gbps movie & software archive</span>
+                        </div>
+                      </a>
+                      <a href="http://172.19.178.180" target="_blank" rel="noopener noreferrer" className="dropdown-link-item">
+                        <div className="dropdown-icon" style={{ color: '#22C55E', backgroundColor: 'rgba(34, 197, 94, 0.08)' }}>
+                          <i className="fa-solid fa-tv"></i>
+                        </div>
+                        <div className="dropdown-content-text">
+                          <span className="dropdown-link-title">Live TV Server</span>
+                          <span className="dropdown-link-desc">Stream 400+ HD live channels</span>
+                        </div>
+                      </a>
+                      <a href="http://172.19.178.178/" target="_blank" rel="noopener noreferrer" className="dropdown-link-item">
+                        <div className="dropdown-icon" style={{ color: '#00C2FF', backgroundColor: 'rgba(0, 194, 255, 0.08)' }}>
+                          <i className="fa-solid fa-server"></i>
+                        </div>
+                        <div className="dropdown-content-text">
+                          <span className="dropdown-link-title">Partner FTP</span>
+                          <span className="dropdown-link-desc">Secondary content mirror link</span>
+                        </div>
+                      </a>
+                    </div>
+                  </li>
+                );
+              }
+              return elements;
+            })}
           </ul>
         </nav>
 
@@ -171,17 +214,83 @@ export default function Header() {
       >
         <nav className="nav-mobile" aria-label="Mobile Navigation Drawer">
           <ul className="nav-list-mobile">
-            {menuItems.map(item => (
-              <li key={item.id}>
-                <a 
-                  href={`#${item.id}`} 
-                  className="nav-link-mobile"
-                  onClick={(e) => handleLinkClick(e, item.id)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {menuItems.map(item => {
+              const elements = [
+                <li key={item.id}>
+                  <a 
+                    href={`#${item.id}`} 
+                    className="nav-link-mobile"
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ];
+
+              if (item.id === 'packages') {
+                elements.push(
+                  <li key="media-server-mobile">
+                    <button 
+                      className={`mobile-dropdown-btn ${isMobileMediaOpen ? 'active' : ''}`}
+                      onClick={() => setIsMobileMediaOpen(prev => !prev)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        width: '100%',
+                        fontSize: '1.25rem',
+                        fontWeight: 600,
+                        color: 'var(--dark)',
+                        background: 'none',
+                        border: 'none',
+                        padding: 0,
+                        textAlign: 'left',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span>Media Server</span>
+                      <i className="fa-solid fa-chevron-down" style={{ fontSize: '1rem', transition: 'transform 0.3s ease', transform: isMobileMediaOpen ? 'rotate(180deg)' : 'none', color: isMobileMediaOpen ? 'var(--primary)' : '#64748B' }}></i>
+                    </button>
+                    <ul className={`mobile-dropdown-list ${isMobileMediaOpen ? 'open' : ''}`} style={{
+                      maxHeight: isMobileMediaOpen ? '300px' : '0',
+                      overflow: 'hidden',
+                      transition: 'all 0.35s ease-in-out',
+                      paddingLeft: '1rem',
+                      borderLeft: '2px solid rgba(0, 102, 255, 0.15)',
+                      marginTop: isMobileMediaOpen ? '0.75rem' : '0',
+                      marginBottom: isMobileMediaOpen ? '0.75rem' : '0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.85rem',
+                      listStyle: 'none'
+                    }}>
+                      <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <i className="fa-solid fa-folder-open" style={{ color: 'var(--primary)', fontSize: '1.1rem' }}></i>
+                        <a href="http://172.19.178.179" target="_blank" rel="noopener noreferrer" className="mobile-dropdown-item-link" onClick={closeMenu} style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--dark)' }}>BDIX FTP Server</span>
+                          <span style={{ fontSize: '0.75rem', color: '#64748B' }}>100Gbps Movie & Software Archive</span>
+                        </a>
+                      </li>
+                      <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <i className="fa-solid fa-tv" style={{ color: '#22C55E', fontSize: '1.1rem' }}></i>
+                        <a href="http://172.19.178.180" target="_blank" rel="noopener noreferrer" className="mobile-dropdown-item-link" onClick={closeMenu} style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--dark)' }}>Live TV Server</span>
+                          <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Stream 400+ HD Channels</span>
+                        </a>
+                      </li>
+                      <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <i className="fa-solid fa-server" style={{ color: '#00C2FF', fontSize: '1.1rem' }}></i>
+                        <a href="http://172.19.178.178/" target="_blank" rel="noopener noreferrer" className="mobile-dropdown-item-link" onClick={closeMenu} style={{ display: 'flex', flexDirection: 'column' }}>
+                          <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--dark)' }}>Partner FTP</span>
+                          <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Redundant Content Mirror</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                );
+              }
+              return elements;
+            })}
             <li>
               <a 
                 href="#packages" 
