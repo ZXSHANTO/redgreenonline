@@ -1,0 +1,6 @@
+{
+  "name": "Red Green Online",
+  "description": "Professional Internet Service Provider (ISP) Official Website",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
