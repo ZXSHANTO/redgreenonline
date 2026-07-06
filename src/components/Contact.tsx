@@ -92,50 +92,50 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
           <div className="title-accent-bar"></div>
         </div>
 
-        <div className="contact-layout">
+        <div className="contact-layout-grid">
           {/* Direct Info Left Cards */}
           <div className="contact-details-column fade-right-element">
-            <h3 className="card-subtitle-main">Reach Out Instantly</h3>
-            <p className="contact-intro-txt">Have technical queries or need dedicated commercial routes? Our local support engineers are active 24/7/365.</p>
+            <h3 className="card-subtitle-main" style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.75rem' }}>Reach Out Instantly</h3>
+            <p className="contact-intro-txt" style={{ fontSize: '0.9rem', color: '#64748B', marginBottom: '2rem' }}>Have technical queries or need dedicated commercial routes? Our local support engineers are active 24/7/365.</p>
             
             <div className="contact-info-list">
               {/* Card 1: Customer Phone */}
               <div className="contact-info-card">
-                <div className="info-card-icon text-accent"><i className="fa-solid fa-phone-volume"></i></div>
-                <div className="info-card-details">
-                  <h4 className="info-card-title">Inbound Inquiries Line</h4>
-                  <p className="info-card-value">01322667077</p>
-                  <p className="info-card-sub">Pickup average is under 30 seconds</p>
+                <div className="contact-card-icon text-accent"><i className="fa-solid fa-phone-volume"></i></div>
+                <div className="contact-card-text">
+                  <h4>Inbound Inquiries Line</h4>
+                  <p className="info-card-value" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--dark)' }}>01322667077</p>
+                  <p style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Pickup average is under 30 seconds</p>
                 </div>
               </div>
 
               {/* Card 2: Support Email */}
               <div className="contact-info-card">
-                <div className="info-card-icon text-secondary"><i className="fa-solid fa-envelope-open"></i></div>
-                <div className="info-card-details">
-                  <h4 className="info-card-title">Technical Support Core</h4>
-                  <p className="info-card-value">redgreen5536@gmail.com</p>
-                  <p className="info-card-sub">Active support ticket resolution feed</p>
+                <div className="contact-card-icon text-secondary"><i className="fa-solid fa-envelope-open"></i></div>
+                <div className="contact-card-text">
+                  <h4>Technical Support Core</h4>
+                  <p className="info-card-value" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--dark)' }}>redgreen5536@gmail.com</p>
+                  <p style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Active support ticket resolution feed</p>
                 </div>
               </div>
 
               {/* Card 3: HQ Location */}
               <div className="contact-info-card">
-                <div className="info-card-icon text-primary"><i className="fa-solid fa-map-location-dot"></i></div>
-                <div className="info-card-details">
-                  <h4 className="info-card-title">Regional Headquarters</h4>
-                  <p className="info-card-value">Dhanmondi, Dhaka, Bangladesh</p>
-                  <p className="info-card-sub">Visit for physical line contracts & hardware</p>
+                <div className="contact-card-icon text-primary"><i className="fa-solid fa-map-location-dot"></i></div>
+                <div className="contact-card-text">
+                  <h4>Regional Headquarters</h4>
+                  <p className="info-card-value" style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--dark)' }}>Dhanmondi, Dhaka, Bangladesh</p>
+                  <p style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Visit for physical line contracts & hardware</p>
                 </div>
               </div>
             </div>
 
             {/* SLA Commitment Sub-panel */}
-            <div className="contact-sla-guarantee-box">
-              <div className="sla-badge"><i className="fa-solid fa-clock-rotate-left"></i> SLA</div>
+            <div className="contact-sla-guarantee-box" style={{ display: 'flex', gap: '1rem', backgroundColor: 'rgba(0, 102, 255, 0.04)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(0, 102, 255, 0.08)' }}>
+              <div className="sla-badge" style={{ backgroundColor: 'var(--primary)', color: '#FFFFFF', padding: '0.25rem 0.5rem', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 700, alignSelf: 'flex-start' }}><i className="fa-solid fa-clock-rotate-left"></i> SLA</div>
               <div className="sla-text-content">
-                <h4 className="sla-title">4-Hour Response Guarantee</h4>
-                <p className="sla-body">All commercial lines come standard with on-site fiber splicing crews dispatched immediately upon central link loss detections.</p>
+                <h4 className="sla-title" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--dark)', marginBottom: '0.25rem' }}>4-Hour Response Guarantee</h4>
+                <p className="sla-body" style={{ fontSize: '0.8rem', color: '#64748B', lineHeight: '1.4' }}>All commercial lines come standard with on-site fiber splicing crews dispatched immediately upon central link loss detections.</p>
               </div>
             </div>
           </div>
@@ -143,35 +143,37 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
           {/* Splicing Connection Form Right Card */}
           <div className="contact-form-column fade-left-element">
             <div 
-              className="glass-form-card contact-form-card" 
+              className="contact-form-card" 
               id="contact-form-card"
               ref={formCardRef}
             >
-              <h3 className="form-card-title">Fiber Splicing Registry</h3>
-              <p className="form-card-subtitle">Fill out the credentials to register a line capacity audit in your building.</p>
+              <h3 className="form-card-title" style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--dark)' }}>Fiber Splicing Registry</h3>
+              <p className="form-card-subtitle" style={{ fontSize: '0.85rem', color: '#64748B', marginBottom: '1.5rem' }}>Fill out the credentials to register a line capacity audit in your building.</p>
               
               <form id="contact-installation-form" className="contact-installation-form" onSubmit={handleFormSubmit}>
                 {/* Form Row: Name & Email */}
-                <div className="form-field-group">
-                  <div className="form-field-wrapper">
+                <div className="form-group-row">
+                  <div className="form-field-group">
                     <label htmlFor="contact-name">Your Full Name <span className="text-danger">*</span></label>
                     <input 
                       type="text" 
                       id="contact-name" 
                       name="name"
                       required 
+                      className="form-input"
                       placeholder="e.g. Sarah Montgomery" 
                       value={formData.name}
                       onChange={handleInputChange}
                     />
                   </div>
-                  <div className="form-field-wrapper">
+                  <div className="form-field-group">
                     <label htmlFor="contact-email">Email Address <span className="text-danger">*</span></label>
                     <input 
                       type="email" 
                       id="contact-email" 
                       name="email"
                       required 
+                      className="form-input"
                       placeholder="e.g. sarah@devscale.com" 
                       value={formData.email}
                       onChange={handleInputChange}
@@ -180,24 +182,26 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
                 </div>
 
                 {/* Form Row: Phone & Package Selection */}
-                <div className="form-field-group">
-                  <div className="form-field-wrapper">
+                <div className="form-group-row">
+                  <div className="form-field-group">
                     <label htmlFor="contact-phone">Contact Telephone</label>
                     <input 
                       type="tel" 
                       id="contact-phone" 
                       name="phone"
+                      className="form-input"
                       placeholder="e.g. +1 (212) 555-1234" 
                       value={formData.phone}
                       onChange={handleInputChange}
                     />
                   </div>
-                  <div className="form-field-wrapper">
+                  <div className="form-field-group">
                     <label htmlFor="contact-package">Selected Architecture</label>
-                    <div className="select-wrapper">
+                    <div className="select-wrapper" style={{ position: 'relative' }}>
                       <select 
                         id="contact-package" 
                         name="package"
+                        className="form-select"
                         ref={selectRef}
                         value={formData.package}
                         onChange={handleInputChange}
@@ -215,17 +219,18 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
                         <option value="Corporate Dedicated - 500 Mbps">Corporate Dedicated - 500 Mbps</option>
                         <option value="Enterprise Custom">Enterprise Custom</option>
                       </select>
-                      <i className="fa-solid fa-chevron-down select-chevron"></i>
+                      <i className="fa-solid fa-chevron-down select-chevron" style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#64748B' }}></i>
                     </div>
                   </div>
                 </div>
 
                 {/* Form Row: Message Comments */}
-                <div className="form-field-wrapper field-full-width">
+                <div className="form-field-group">
                   <label htmlFor="contact-message">Additional Dispatch Instructions / Comments</label>
                   <textarea 
                     id="contact-message" 
                     name="comments"
+                    className="form-textarea"
                     rows={4} 
                     placeholder="Provide neighborhood zip codes or specific fiber splicing installation inquiries..."
                     value={formData.comments}
@@ -236,7 +241,7 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
                 {/* Form Submit Trigger Button */}
                 <button 
                   type="submit" 
-                  className="btn-submit-form" 
+                  className="btn-form-submit" 
                   id="btn-submit-form"
                   disabled={formStatus === 'submitting'}
                   onClick={handleRipple}
@@ -256,7 +261,7 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
               {formStatus !== 'idle' && (
                 <div 
                   id="contact-form-status" 
-                  className={`form-status-msg ${
+                  className={`form-response-status ${
                     formStatus === 'submitting' ? 'status-loading' : 'text-accent font-sans'
                   }`}
                   aria-live="polite"

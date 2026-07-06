@@ -42,26 +42,27 @@ export default function Footer() {
   };
 
   return (
-    <footer className="footer-section">
+    <footer className="footer-main">
       <div className="section-container">
-        <div className="footer-widgets-layout">
+        <div className="footer-top-grid">
           {/* Brand Widget Column */}
-          <div className="footer-brand-column fade-up-element">
+          <div className="footer-brand fade-up-element">
             <a 
               href="#hero" 
               className="logo-brand" 
               id="footer-logo-brand" 
               aria-label="Red Green Online Home"
               onClick={(e) => handleAnchorClick(e, 'hero')}
+              style={{ display: 'inline-block', fontSize: '1.4rem', fontWeight: 800, marginBottom: '1rem', textDecoration: 'none' }}
             >
-              <span className="brand-red">RED</span>
-              <span className="brand-green">GREEN</span>
-              <span className="brand-suffix">ONLINE</span>
+              <span className="brand-red" style={{ color: '#EF4444' }}>RED</span>
+              <span className="brand-green" style={{ color: '#22C55E' }}>GREEN</span>
+              <span className="brand-suffix" style={{ color: '#FFFFFF' }}>ONLINE</span>
             </a>
             <p className="footer-desc">
               Red Green Online is a premier fiber ISP offering symmetric, gigabit, pure glass networks directly to residential homes and business terminals. No hidden fees, flat rate billing, real local tech engineers.
             </p>
-            <div className="footer-socials-row">
+            <div className="contact-social-links" style={{ marginTop: '1.5rem' }}>
               <a href="#" className="social-circle-btn" aria-label="Red Green Online on Facebook" onClick={handleRipple}><i className="fa-brands fa-facebook-f"></i></a>
               <a href="#" className="social-circle-btn" aria-label="Red Green Online on Twitter" onClick={handleRipple}><i className="fa-brands fa-x-twitter"></i></a>
               <a href="#" className="social-circle-btn" aria-label="Red Green Online on LinkedIn" onClick={handleRipple}><i className="fa-brands fa-linkedin-in"></i></a>
@@ -69,50 +70,46 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Navigation Link Lists Grid */}
-          <div className="footer-links-grid-column">
-            <div className="footer-links-col fade-up-element">
-              <h4 className="widget-column-title">Infrastructure</h4>
-              <ul className="widget-links-list">
-                <li><a href="#about" onClick={(e) => handleAnchorClick(e, 'about')}>Symmetric Fiber Core</a></li>
-                <li><a href="#why-choose-us" onClick={(e) => handleAnchorClick(e, 'why-choose-us')}>Optical Networks</a></li>
-                <li><a href="#coverage" onClick={(e) => handleAnchorClick(e, 'coverage')}>Active Grid Mapping</a></li>
-                <li><a href="#statistics" onClick={(e) => handleAnchorClick(e, 'statistics')}>Connectivity Nodes</a></li>
-              </ul>
+          {/* Links Column 1 */}
+          <div className="footer-links-col fade-up-element">
+            <h4 className="footer-col-title">Infrastructure</h4>
+            <div className="footer-links-list">
+              <a href="#about" onClick={(e) => handleAnchorClick(e, 'about')}>Symmetric Fiber Core</a>
+              <a href="#why-choose-us" onClick={(e) => handleAnchorClick(e, 'why-choose-us')}>Optical Networks</a>
+              <a href="#coverage" onClick={(e) => handleAnchorClick(e, 'coverage')}>Active Grid Mapping</a>
+              <a href="#statistics" onClick={(e) => handleAnchorClick(e, 'statistics')}>Connectivity Nodes</a>
             </div>
+          </div>
 
-            <div className="footer-links-col fade-up-element">
-              <h4 className="widget-column-title">Company</h4>
-              <ul className="widget-links-list">
-                <li><a href="#about" onClick={(e) => handleAnchorClick(e, 'about')}>About Our Story</a></li>
-                <li><a href="#faq" onClick={(e) => handleAnchorClick(e, 'faq')}>Service Level SLA</a></li>
-                <li><a href="#contact" onClick={(e) => handleAnchorClick(e, 'contact')}>Contact Splicers</a></li>
-                <li><a href="#map-section" onClick={(e) => handleAnchorClick(e, 'map-section')}>Physical Office Location</a></li>
-              </ul>
+          {/* Links Column 2 */}
+          <div className="footer-links-col fade-up-element">
+            <h4 className="footer-col-title">Company</h4>
+            <div className="footer-links-list">
+              <a href="#about" onClick={(e) => handleAnchorClick(e, 'about')}>About Our Story</a>
+              <a href="#faq" onClick={(e) => handleAnchorClick(e, 'faq')}>Service Level SLA</a>
+              <a href="#contact" onClick={(e) => handleAnchorClick(e, 'contact')}>Contact Splicers</a>
+              <a href="#map-section" onClick={(e) => handleAnchorClick(e, 'map-section')}>Physical Office Location</a>
             </div>
           </div>
 
           {/* Interactive Newsletter Subscription Widget Column */}
-          <div className="footer-newsletter-column fade-up-element">
-            <h4 className="widget-column-title">Newsletter Broadcast</h4>
-            <p className="newsletter-expl-txt">Subscribe your terminal interface to get notifications on regional fiber line splicing expansions.</p>
+          <div className="footer-brand fade-up-element">
+            <h4 className="footer-col-title">Newsletter Broadcast</h4>
+            <p className="footer-news-desc">Subscribe your terminal interface to get notifications on regional fiber line splicing expansions.</p>
             
-            <form id="footer-newsletter-form" className="footer-newsletter-form" onSubmit={handleNewsletterSubmit}>
-              <div className="input-wrapper">
-                <i className="fa-solid fa-terminal input-icon"></i>
-                <input 
-                  type="email" 
-                  id="newsletter-email" 
-                  placeholder="name@domain.com" 
-                  required 
-                  value={newsEmail}
-                  onChange={(e) => setNewsEmail(e.target.value)}
-                  aria-label="Newsletter email input"
-                />
-              </div>
+            <form id="footer-newsletter-form" className="footer-news-form" onSubmit={handleNewsletterSubmit}>
+              <input 
+                type="email" 
+                id="newsletter-email" 
+                placeholder="name@domain.com" 
+                required 
+                value={newsEmail}
+                onChange={(e) => setNewsEmail(e.target.value)}
+                aria-label="Newsletter email input"
+              />
               <button 
                 type="submit" 
-                className="btn-newsletter-submit" 
+                className="btn-news-submit" 
                 id="btn-newsletter-submit"
                 onClick={handleRipple}
               >
@@ -123,9 +120,8 @@ export default function Footer() {
             {newsStatus !== 'idle' && (
               <span 
                 id="newsletter-status" 
-                className={`newsletter-status-lbl ${
-                  newsStatus === 'loading' ? 'status-loading' : 'text-accent'
-                }`}
+                className="newsletter-status-lbl"
+                style={{ display: 'block', marginTop: '1rem', fontSize: '0.8rem', color: 'var(--accent)' }}
                 aria-live="polite"
               >
                 {newsStatus === 'loading' ? (
@@ -141,15 +137,13 @@ export default function Footer() {
         </div>
 
         {/* Legal Copyright and Credits Bottom Row */}
-        <div className="footer-bottom-row">
-          <p className="copyright-txt">
+        <div className="footer-bottom-bar">
+          <p className="copyright-txt" style={{ margin: 0 }}>
             &copy; {new Date().getFullYear()} Red Green Online Inc. All rights reserved. Symmetrical Fiber Splicing Core Backbone Networks.
           </p>
           <div className="footer-legal-links">
             <a href="#">Acceptable Use Policy</a>
-            <span className="separator-bullet">&bull;</span>
             <a href="#">Privacy Agreement</a>
-            <span className="separator-bullet">&bull;</span>
             <a href="#">SLA Core Standard</a>
           </div>
         </div>
