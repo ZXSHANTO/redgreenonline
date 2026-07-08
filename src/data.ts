@@ -52,115 +52,132 @@ export interface FAQItem {
 
 export const RESIDENTIAL_PACKAGES: SpeedPackage[] = [
   {
-    id: "package-res-basic",
-    name: "Home Starter",
-    target: "Perfect for smart apartments, streaming, and browsing",
+    id: "package-res-star",
+    name: "STAR",
+    target: "Affordable starter line for standard household internet browsing",
+    speedNumber: "15",
+    speedUnit: "Mbps",
+    priceValue: "500",
+    priceDuration: "Tk / Month",
+    features: [
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
+    ]
+  },
+  {
+    id: "package-res-gold",
+    name: "GOLD",
+    target: "Popular reliable internet bandwidth for families",
+    speedNumber: "20",
+    speedUnit: "Mbps",
+    priceValue: "600",
+    priceDuration: "Tk / Month",
+    isPopular: true,
+    ribbonText: "Best Seller",
+    features: [
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
+    ]
+  },
+  {
+    id: "package-res-silver-cr7",
+    name: "SILVER CR7",
+    target: "Sufficient bandwidth for multi-device streaming and gaming",
+    speedNumber: "30",
+    speedUnit: "Mbps",
+    priceValue: "800",
+    priceDuration: "Tk / Month",
+    features: [
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "HD & 4K Streaming", enabled: true },
+      { text: "Online Gaming Low Ping", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
+    ]
+  },
+  {
+    id: "package-res-rings",
+    name: "RINGS",
+    target: "High performance home package with online gaming priority",
+    speedNumber: "40",
+    speedUnit: "Mbps",
+    priceValue: "1000",
+    priceDuration: "Tk / Month",
+    features: [
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "HD & 4K Streaming", enabled: true },
+      { text: "Online Gaming Low Ping", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
+    ]
+  },
+  {
+    id: "package-res-xtream",
+    name: "XTREAM",
+    target: "Heavy-duty bandwidth for bufferless 4K streaming & smart homes",
     speedNumber: "50",
     speedUnit: "Mbps",
-    priceValue: "29",
-    priceDuration: "/ month",
+    priceValue: "1200",
+    priceDuration: "Tk / Month",
     features: [
-      { text: "Symmetric Upload/Download", enabled: true },
-      { text: "Unlimited Data - No Throttling", enabled: true },
-      { text: "Standard Dual-Band Wi-Fi Router", enabled: true },
-      { text: "Standard Installation", enabled: true },
-      { text: "Dedicated IP Address", enabled: false },
-      { text: "4-Hour On-Site SLA Support", enabled: false }
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "HD & 4K Streaming", enabled: true },
+      { text: "Online Gaming Low Ping", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
     ]
   },
   {
-    id: "package-res-premium",
-    name: "Family Premium",
-    target: "Designed for modern smart-homes, 4K streaming, & multiple gamers",
-    speedNumber: "200",
+    id: "package-res-mango",
+    name: "MANGO",
+    target: "Premium high speed optical lane for multiple simultaneous users",
+    speedNumber: "70",
     speedUnit: "Mbps",
-    priceValue: "49",
-    priceDuration: "/ month",
-    isPopular: true,
-    ribbonText: "Best Value",
+    priceValue: "1500",
+    priceDuration: "Tk / Month",
     features: [
-      { text: "Symmetric Upload/Download", enabled: true },
-      { text: "Unlimited Data - No Throttling", enabled: true },
-      { text: "Next-Gen Wi-Fi 6 Smart Router", enabled: true },
-      { text: "Free High-Priority Installation", enabled: true },
-      { text: "Smart Firewall Gateway Security", enabled: true },
-      { text: "4-Hour On-Site SLA Support", enabled: false }
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "HD & 4K Streaming", enabled: true },
+      { text: "Online Gaming Low Ping", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
     ]
   },
   {
-    id: "package-res-gigabit",
-    name: "Gigabit Extreme",
-    target: "Ultimate speeds for professional streamers and content creators",
-    speedNumber: "1",
-    speedUnit: "Gbps",
-    priceValue: "79",
-    priceDuration: "/ month",
+    id: "package-res-taiger-vip",
+    name: "TAIGER-VIP",
+    target: "The ultimate peak fiber experience for home power users",
+    speedNumber: "100",
+    speedUnit: "Mbps",
+    priceValue: "2000",
+    priceDuration: "Tk / Month",
     features: [
-      { text: "Symmetric Upload/Download", enabled: true },
-      { text: "Unlimited Data - No Throttling", enabled: true },
-      { text: "Dual Wi-Fi 6E Mesh Router System", enabled: true },
-      { text: "Free Professional White-Glove Setup", enabled: true },
-      { text: "Premium Tech Helpdesk Routing", enabled: true },
-      { text: "1 Static IP Option Included", enabled: true }
+      { text: "Private IP", enabled: true },
+      { text: "High Speed BDIX", enabled: true },
+      { text: "Bufferless YouTube/Facebook", enabled: true },
+      { text: "HD & 4K Streaming", enabled: true },
+      { text: "Online Gaming Low Ping", enabled: true },
+      { text: "24/7 Customer Support", enabled: true },
+      { text: "1:8 Connection Ratio", enabled: true }
     ]
   }
 ];
 
-export const BUSINESS_PACKAGES: SpeedPackage[] = [
-  {
-    id: "package-bus-starter",
-    name: "SOHO Office",
-    target: "Ideal for small office teams, cloud systems, and POS operations",
-    speedNumber: "150",
-    speedUnit: "Mbps",
-    priceValue: "99",
-    priceDuration: "/ month",
-    features: [
-      { text: "Fully Symmetric Fiber Line", enabled: true },
-      { text: "99.9% Uptime Commitment SLA", enabled: true },
-      { text: "Professional High-Resilience Modem", enabled: true },
-      { text: "1 Managed Static IPv4 Address", enabled: true },
-      { text: "Free Business-Hour Installation", enabled: true },
-      { text: "Dedicated Router Upgrade", enabled: false }
-    ]
-  },
-  {
-    id: "package-bus-premium",
-    name: "Corporate Dedicated",
-    target: "Complete commercial fiber line with active dual-path redundancy",
-    speedNumber: "500",
-    speedUnit: "Mbps",
-    priceValue: "249",
-    priceDuration: "/ month",
-    isPopular: true,
-    ribbonText: "Corporate Choice",
-    features: [
-      { text: "Dedicated Fiber Core Ring", enabled: true },
-      { text: "99.95% Network Availability SLA", enabled: true },
-      { text: "4 Managed Static IPv4 Addresses", enabled: true },
-      { text: "Business-Grade Core Router & Access Points", enabled: true },
-      { text: "Dedicated Corporate Route Engineer", enabled: true },
-      { text: "4-Hour Response On-Site SLA Guarantee", enabled: true }
-    ]
-  },
-  {
-    id: "package-bus-enterprise",
-    name: "Enterprise Custom",
-    target: "Bespoke speeds, custom routing protocols, dark fiber networks",
-    speedNumber: "10+",
-    speedUnit: "Gbps",
-    priceValue: "Contact Us",
-    priceDuration: "for custom quote",
-    features: [
-      { text: "Fully Redundant Fiber Backbone Direct", enabled: true },
-      { text: "99.99% Network Availability Guarantee", enabled: true },
-      { text: "Custom Blocks of Static IPs (CIDR Blocks)", enabled: true },
-      { text: "BGP Routing & Custom ASN Announcements", enabled: true },
-      { text: "Direct Cloud Connect (AWS, Azure, GCP)", enabled: true },
-      { text: "Dedicated SLA On-Site Crew Available 24/7", enabled: true }
-    ]
-  }
-];
+export const BUSINESS_PACKAGES: SpeedPackage[] = [];
 
 export const WHY_CHOOSE_US_ITEMS: WhyChooseUsItem[] = [
   {
@@ -281,3 +298,63 @@ export const FAQ_DATA: FAQItem[] = [
     answer: "Yes. Residential clients can request a managed static IPv4 address for a small nominal fee. For our business and enterprise-grade packages, static IP addresses come pre-bundled inside the monthly cost of operations."
   }
 ];
+
+export interface TechNewsItem {
+  id: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  date: string;
+  readTime: string;
+  icon: string;
+  tags: string[];
+}
+
+export const TECH_NEWS_DATA: TechNewsItem[] = [
+  {
+    id: "news-1",
+    category: "Internet Tips",
+    title: "How to Maximize Your Home Wi-Fi: Crucial Router Placement Rules",
+    excerpt: "Placing your router in the wrong spot can drop your local connection quality by 50%. Learn the simple rules of optimal placement to clear deadzones.",
+    content: "When setting up your home network, the material of your walls and the physical placement of your router play massive roles. Glass, concrete, and metal reflect and absorb signals. For maximum range, always place your router in a central, elevated location away from corners and microwave appliances. Switching to a 5 GHz band will also avoid heavy noise interference from neighboring apartments.",
+    date: "July 08, 2026",
+    readTime: "4 min read",
+    icon: "fa-solid fa-wifi",
+    tags: ["Wi-Fi", "Home Network", "Router Tips"]
+  },
+  {
+    id: "news-2",
+    category: "ISP Updates",
+    title: "Demystifying BDIX: Why Local Traffic is Bufferless and Fast",
+    excerpt: "Ever wondered why some websites and services load instantly? Explore Bangladesh Internet Exchange (BDIX) and how it optimizes routing.",
+    content: "BDIX (Bangladesh Internet Exchange) allows local ISPs to route local IP traffic directly through local servers rather than sending data packets back and forth through international undersea cables. This reduces latency from 150ms to less than 5ms! RED GREEN ONLINE links directly with high-speed BDIX routing trunks so your local video streams, local downloads, and national server gaming are fully bufferless and instantaneous.",
+    date: "July 04, 2026",
+    readTime: "5 min read",
+    icon: "fa-solid fa-server",
+    tags: ["BDIX", "Tech Guide", "Low Latency"]
+  },
+  {
+    id: "news-3",
+    category: "Network Alerts",
+    title: "Upcoming Scheduled Maintenance: Splicing Upgrades in Dhaka North",
+    excerpt: "To prepare for our Gigabit residential expansion, we are carrying out localized optical fiber maintenance. Check the schedule to see if your area is affected.",
+    content: "To continually improve network resilience, our engineers will be performing routine core optical splicing and link migration in Dhanmondi and Mirpur. The maintenance window is scheduled for July 12, 2026, between 02:00 AM and 05:00 AM BST to minimize disruptions. Downtime is expected to be under 15 minutes, but will unlock up to 30% more backhaul headroom for peak hours.",
+    date: "June 28, 2026",
+    readTime: "3 min read",
+    icon: "fa-solid fa-wrench",
+    tags: ["Maintenance", "Dhaka North", "Upgrades"]
+  },
+  {
+    id: "news-4",
+    category: "Symmetric Fiber",
+    title: "The Symmetrical Advantage: Why Upload Speed Matters Just as Much",
+    excerpt: "Most DSL and cable providers bottleneck your upload speeds. Here is why true symmetric optical fiber changes the game for modern users.",
+    content: "Traditional copper connections offer fast downloads but crawl when it comes to uploads. With remote meetings (Zoom, Teams), large cloud back-ups, heavy video renders, and online interactive gaming, upload limits create heavy bottlenecks. Pure FTTH symmetrical fiber provides identical upload and download speeds, keeping your connection stable even when everyone in the household is active.",
+    date: "June 20, 2026",
+    readTime: "5 min read",
+    icon: "fa-solid fa-cloud-arrow-up",
+    tags: ["FTTH", "Symmetric Speed", "Remote Work"]
+  }
+];
+

@@ -232,15 +232,34 @@ button, input, textarea {
 
 .nav-list {
   display: flex;
-  gap: 2rem;
+  gap: 0.65rem;
 }
 
 .nav-link {
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   color: #475569;
   position: relative;
-  padding: 0.25rem 0;
+  padding: 0.2rem 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 1250px) {
+  .nav-list {
+    gap: 1rem;
+  }
+  .nav-link {
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .nav-list {
+    gap: 1.75rem;
+  }
+  .nav-link {
+    font-size: 0.92rem;
+  }
 }
 
 .nav-link:hover, .nav-link.active-link {
@@ -266,20 +285,47 @@ button, input, textarea {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.5rem;
+}
+
+@media (min-width: 1250px) {
+  .header-actions {
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .header-actions {
+    gap: 1.25rem;
+  }
 }
 
 .btn-nav-cta {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #FFFFFF;
-  padding: 0.6rem 1.4rem;
+  padding: 0.45rem 1rem;
   border-radius: 50px;
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 0.8rem;
   box-shadow: 0 4px 15px rgba(0, 102, 255, 0.2);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 1250px) {
+  .btn-nav-cta {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .btn-nav-cta {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.9rem;
+  }
 }
 
 .btn-nav-cta:hover {
@@ -1170,9 +1216,10 @@ button, input, textarea {
 /* Packages Grid layouts */
 .packages-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 2rem;
   margin-top: 2rem;
+  justify-content: center;
 }
 
 .packages-grid.hidden-grid {
@@ -2470,18 +2517,25 @@ button, input, textarea {
   }
 }
 
-/* 768px to 1023px (Tablets & Medium screens) */
+/* Laptops, Tablets & Medium screens (Switching to mobile menu) */
+@media (max-width: 1199px) {
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .mobile-menu-toggle {
+    display: flex !important;
+  }
+}
+
+/* 768px and below (Tablets & Mobiles) */
 @media (max-width: 768px) {
   html {
     font-size: 14px;
   }
 
-  .nav-desktop, .header-actions .btn-nav-cta {
-    display: none;
-  }
-
-  .mobile-menu-toggle {
-    display: flex;
+  .header-actions .btn-nav-cta {
+    display: none !important;
   }
 
   .hero-container {
@@ -2651,4 +2705,38 @@ button, input, textarea {
 .reveal-active {
   opacity: 1;
   transform: translate(0) scale(1);
+}
+
+/* ==========================================================================
+   17. Custom Corporate Internet & Premium Package Details
+   ========================================================================== */
+.corporate-dedicated-container {
+  margin-top: 2.5rem;
+  width: 100%;
+}
+
+.corporate-card-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}
+
+@media (max-width: 991px) {
+  .corporate-card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .corporate-details-left h3 {
+    font-size: 1.5rem !important;
+  }
 }

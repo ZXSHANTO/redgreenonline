@@ -8,8 +8,10 @@ import Packages from './components/Packages';
 import WhyUs from './components/WhyUs';
 import Coverage from './components/Coverage';
 import Stats from './components/Stats';
+import SpeedTest from './components/SpeedTest';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
+import TechNews from './components/TechNews';
 import Contact from './components/Contact';
 import Map from './components/Map';
 import Footer from './components/Footer';
@@ -102,8 +104,14 @@ export default function App() {
         {/* High speed numeric metrics */}
         <Stats />
 
+        {/* Real-time internet speed diagnostic tool */}
+        <SpeedTest />
+
         {/* Verified corporate voice */}
         <Testimonials />
+
+        {/* Tech Tips & ISP Updates */}
+        <TechNews />
 
         {/* Interactive accordion FAQs */}
         <FAQ />

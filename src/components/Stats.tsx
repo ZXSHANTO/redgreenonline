@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface CounterProps {
   target: number;
@@ -9,6 +10,7 @@ function Counter({ target, duration = 2000 }: CounterProps) {
   const [count, setCount] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -56,7 +58,12 @@ function Counter({ target, duration = 2000 }: CounterProps) {
   }, [hasStarted, target, duration]);
 
   const formatNumber = (num: number) => {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const formatted = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (language === 'bn') {
+      const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return formatted.replace(/[0-9]/g, (w) => banglaDigits[parseInt(w)]);
+    }
+    return formatted;
   };
 
   return (
@@ -67,6 +74,8 @@ function Counter({ target, duration = 2000 }: CounterProps) {
 }
 
 export default function Stats() {
+  const { t } = useLanguage();
+
   return (
     <section id="statistics" className="statistics-section">
       <div className="section-container">
@@ -78,8 +87,8 @@ export default function Stats() {
               <Counter target={15000} />
               <span className="stat-plus">+</span>
             </div>
-            <p className="stat-label-title">Connected Residences</p>
-            <p className="stat-subdesc">Households with active high-speed fiber services.</p>
+            <p className="stat-label-title">{t('Connected Residences', 'সংযুক্ত বাসাবাড়ি')}</p>
+            <p className="stat-subdesc">{t('Households with active high-speed fiber services.', 'সক্রিয় উচ্চ গতির ফাইবার সার্ভিস সংবলিত গ্রাহক।')}</p>
           </div>
 
           {/* Stat 2: Active SLA Servers */}
@@ -89,8 +98,8 @@ export default function Stats() {
               <Counter target={250} />
               <span className="stat-plus">+</span>
             </div>
-            <p className="stat-label-title">Corporate Nodes</p>
-            <p className="stat-subdesc">Businesses hosted on dedicated symmetrical core fibers.</p>
+            <p className="stat-label-title">{t('Corporate Nodes', 'করপোরেট সংযোগ')}</p>
+            <p className="stat-subdesc">{t('Businesses hosted on dedicated symmetrical core fibers.', 'ডেডিকেটেড সিমেট্রিক ফাইবার সংযোগে পরিচালিত ব্যবসা প্রতিষ্ঠানসমূহ।')}</p>
           </div>
 
           {/* Stat 3: Fiber Kilometers */}
@@ -98,10 +107,10 @@ export default function Stats() {
             <div className="stat-icon-wrapper"><i className="fa-solid fa-cable-car"></i></div>
             <div className="stat-numerical-value">
               <Counter target={4800} />
-              <span className="stat-plus"> km</span>
+              <span className="stat-plus"> {t('km', 'কি.মি.')}</span>
             </div>
-            <p className="stat-label-title">Glass Fiber Core Laid</p>
-            <p className="stat-subdesc">Direct proprietary optical cable network ring lengths.</p>
+            <p className="stat-label-title">{t('Glass Fiber Core Laid', 'স্থাপিত গ্লাস ফাইবার কোর')}</p>
+            <p className="stat-subdesc">{t('Direct proprietary optical cable network ring lengths.', 'আমাদের নিজস্ব অপটিক্যাল ক্যাবল নেটওয়ার্ক রিংয়ের মোট দৈর্ঘ্য।')}</p>
           </div>
 
           {/* Stat 4: Support resolution */}
@@ -111,8 +120,8 @@ export default function Stats() {
               <Counter target={99} />
               <span className="stat-plus">%</span>
             </div>
-            <p className="stat-label-title">On-First-Call Resolution</p>
-            <p className="stat-subdesc">Inbound issues completely handled without escalations.</p>
+            <p className="stat-label-title">{t('On-First-Call Resolution', 'প্রথম কলেই সমাধান')}</p>
+            <p className="stat-subdesc">{t('Inbound issues completely handled without escalations.', 'অভিযোগসমূহ কোনো অতিরিক্ত বিলম্ব ছাড়াই প্রথম কলেই সমাধান করা হয়।')}</p>
           </div>
         </div>
       </div>

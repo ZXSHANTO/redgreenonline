@@ -190,7 +190,7 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
                       id="contact-phone" 
                       name="phone"
                       className="form-input"
-                      placeholder="e.g. +1 (212) 555-1234" 
+                      placeholder="e.g. 01322667077/01646775536" 
                       value={formData.phone}
                       onChange={handleInputChange}
                     />
@@ -212,12 +212,14 @@ export default function Contact({ selectedPackage, comments, onClearSelection }:
                         } : {}}
                       >
                         <option value="">Please select an internet architecture...</option>
-                        <option value="Home Starter - 50 Mbps">Home Starter - 50 Mbps</option>
-                        <option value="Family Premium - 200 Mbps">Family Premium - 200 Mbps</option>
-                        <option value="Gigabit Extreme - 1 Gbps">Gigabit Extreme - 1 Gbps</option>
-                        <option value="SOHO Office - 150 Mbps">SOHO Office - 150 Mbps</option>
-                        <option value="Corporate Dedicated - 500 Mbps">Corporate Dedicated - 500 Mbps</option>
-                        <option value="Enterprise Custom">Enterprise Custom</option>
+                        <option value="STAR - 15 Mbps">STAR - 15 Mbps (500 Tk)</option>
+                        <option value="GOLD - 20 Mbps">GOLD - 20 Mbps (600 Tk)</option>
+                        <option value="SILVER CR7 - 30 Mbps">SILVER CR7 - 30 Mbps (800 Tk)</option>
+                        <option value="RINGS - 40 Mbps">RINGS - 40 Mbps (1000 Tk)</option>
+                        <option value="XTREAM - 50 Mbps">XTREAM - 50 Mbps (1200 Tk)</option>
+                        <option value="MANGO - 70 Mbps">MANGO - 70 Mbps (1500 Tk)</option>
+                        <option value="TAIGER-VIP - 100 Mbps">TAIGER-VIP - 100 Mbps (2000 Tk)</option>
+                        <option value="Dedicated Corporate Internet">Dedicated Corporate Internet</option>
                       </select>
                       <i className="fa-solid fa-chevron-down select-chevron" style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#64748B' }}></i>
                     </div>
